@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import {
   ArrowDownLeft,
   ArrowDownRight,
@@ -112,8 +113,8 @@ export function DashboardPage() {
 
   return (
     <FinanceShell active="dashboard" title="Dashboard" description="Ringkasan keuanganmu, semua dalam satu pandangan.">
-      <section className="grid gap-4 lg:grid-cols-12">
-        <div className="relative overflow-hidden rounded-lg bg-primary p-5 text-primary-foreground sm:p-7 lg:col-span-5">
+      <section className="grid gap-4 lg:grid-cols-[1.3fr_1fr_1fr]">
+        <div className="relative overflow-hidden rounded-lg bg-primary p-5 text-primary-foreground sm:p-7">
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-sm text-primary-foreground/70">Total saldo</p>
@@ -219,7 +220,7 @@ export function DashboardPage() {
             <p className="mt-1 text-sm text-muted-foreground">Aktivitas keuangan terakhirmu</p>
           </div>
           <Button variant="ghost" className="h-9 rounded-full px-3 text-sm" asChild>
-            <a href="/transactions">Lihat semua <ChevronRight className="size-4" /></a>
+            <Link to="/transactions">Lihat semua <ChevronRight className="size-4" /></Link>
           </Button>
         </div>
         <div className="mt-2 grid md:grid-cols-2 md:gap-x-8">
@@ -233,7 +234,7 @@ export function DashboardPage() {
 function SummaryCard({ label, amount, change, type }: { label: string; amount: string; change: string; type: "income" | "expense" }) {
   const Icon = type === "income" ? CircleArrowDown : CircleArrowUp;
   return (
-    <div className="rounded-lg border border-border bg-card p-5 sm:p-6 lg:col-span-3.5">
+    <div className="rounded-lg border border-border bg-card p-5 sm:p-6">
       <div className="flex items-start justify-between gap-3">
         <p className="max-w-[190px] text-sm text-muted-foreground">{label}</p>
         <span className={cn("flex size-9 items-center justify-center rounded-full", type === "income" ? "bg-income/10 text-income" : "bg-expense/10 text-expense")}>
