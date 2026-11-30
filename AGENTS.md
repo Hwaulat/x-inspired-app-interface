@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+Finance interface views use separate routes with a shared shell and in-memory demo data; do not add remote persistence unless the user requests it, keeping interface-only prototypes self-contained.

@@ -1,0 +1,2 @@
+- [ ] Build the responsive finance interface from the PRD with x.ai-inspired styling and demo-only interactions.
+- [ ] Use the selected name “Finance Patapari” throughout the app branding and page metadata.
