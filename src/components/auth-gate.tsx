@@ -109,7 +109,7 @@ export function AuthGate() {
                   type="text"
                   autoComplete="username"
                   required
-                  placeholder="Contoh: bendahara"
+                  placeholder="Masukkan username"
                   value={username}
                   onChange={(event) => setUsername(event.target.value)}
                   className="h-11 rounded-md border-border bg-background pl-10 text-sm"

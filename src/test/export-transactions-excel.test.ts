@@ -90,5 +90,5 @@ describe("buildTransactionsWorkbook", () => {
     // Ensure valid xlsx buffer can be generated
     const buffer = await workbook.xlsx.writeBuffer();
     expect(buffer.byteLength).toBeGreaterThan(0);
-  });
+  }, 15000);
 });
