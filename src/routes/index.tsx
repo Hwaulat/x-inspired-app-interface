@@ -5,9 +5,15 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Finance Patapari | Ringkasan keuangan" },
-      { name: "description", content: "Pantau saldo, arus kas, dan transaksi terbaru di Finance Patapari." },
+      {
+        name: "description",
+        content: "Pantau saldo, arus kas, dan transaksi terbaru Keuangan Alumni PATAPARI 2019.",
+      },
       { property: "og:title", content: "Finance Patapari | Ringkasan keuangan" },
-      { property: "og:description", content: "Pantau saldo, arus kas, dan transaksi terbaru di Finance Patapari." },
+      {
+        property: "og:description",
+        content: "Pantau saldo, arus kas, dan transaksi terbaru Keuangan Alumni PATAPARI 2019.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

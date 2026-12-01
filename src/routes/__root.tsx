@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { FinanceDemoProvider } from "../lib/finance-demo";
+import { Toaster } from "../components/ui/sonner";
 
 function NotFoundComponent() {
   return (
@@ -43,6 +44,8 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
   }, [error]);
 
+  const detail = error instanceof Error ? error.message : typeof error === "string" ? error : null;
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
@@ -52,6 +55,11 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
         <p className="mt-2 text-sm text-muted-foreground">
           Something went wrong on our end. You can try refreshing or head back home.
         </p>
+        {detail && (
+          <p className="mt-3 break-words rounded-md border border-border bg-secondary/50 px-3 py-2 text-xs text-muted-foreground">
+            {detail}
+          </p>
+        )}
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
             onClick={() => {
@@ -82,11 +90,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Finance Patapari — Pencatatan Keuangan" },
-      { name: "description", content: "Pantau saldo, transaksi, dan anggaran dalam satu tempat." },
+      { title: "Finance Patapari — Keuangan Alumni PATAPARI 2019" },
+      {
+        name: "description",
+        content:
+          "Pantau saldo, transaksi, dan anggaran keuangan Alumni PATAPARI 2019 dalam satu tempat.",
+      },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Finance Patapari — Pencatatan Keuangan" },
-      { property: "og:description", content: "Pantau saldo, transaksi, dan anggaran dalam satu tempat." },
+      { property: "og:title", content: "Finance Patapari — Keuangan Alumni PATAPARI 2019" },
+      {
+        property: "og:description",
+        content:
+          "Pantau saldo, transaksi, dan anggaran keuangan Alumni PATAPARI 2019 dalam satu tempat.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -97,6 +113,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/patapari-logo.png", type: "image/png" },
+      { rel: "apple-touch-icon", href: "/patapari-icon.png" },
     ],
   }),
   shellComponent: RootShell,
@@ -127,6 +145,7 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <FinanceDemoProvider>
         <Outlet />
+        <Toaster />
       </FinanceDemoProvider>
     </QueryClientProvider>
   );
