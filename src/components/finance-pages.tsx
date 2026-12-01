@@ -57,6 +57,7 @@ import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatYearMonthLabel, getRecentYearMonthOptions } from "@/lib/date";
+import { exportTransactionsToExcel } from "@/lib/export-transactions-excel";
 import {
   formatCurrency,
   useFinanceDemo,
@@ -616,6 +617,7 @@ export function TransactionsPage() {
   const [accountFilter, setAccountFilter] = useState("all");
   const [sortByAmount, setSortByAmount] = useState(false);
   const [page, setPage] = useState(1);
+  const [isExporting, setIsExporting] = useState(false);
   const [selectedTransaction, setSelectedTransaction] = useState<DemoTransaction | null>(null);
 
   const filteredTransactions = useMemo(() => {
@@ -646,6 +648,35 @@ export function TransactionsPage() {
     setAccountFilter("all");
     setSortByAmount(false);
     setPage(1);
+  };
+
+  const handleDownloadExcel = async () => {
+    if (filteredTransactions.length === 0 || isExporting) {
+      return;
+    }
+
+    const activeFilters: string[] = [];
+    if (typeFilter !== "all") {
+      activeFilters.push(`Tipe: ${typeLabel[typeFilter as TransactionType]}`);
+    }
+    if (accountFilter !== "all") {
+      activeFilters.push(`Akun: ${accountFilter}`);
+    }
+    if (query.trim()) {
+      activeFilters.push(`Cari: "${query.trim()}"`);
+    }
+
+    setIsExporting(true);
+    try {
+      const fileName = await exportTransactionsToExcel(filteredTransactions, {
+        filterSummary: activeFilters.length > 0 ? activeFilters.join(" · ") : "Semua transaksi",
+      });
+      toast.success(`Laporan Excel berhasil diunduh (${fileName}).`);
+    } catch {
+      toast.error("Gagal membuat file Excel. Silakan coba lagi.");
+    } finally {
+      setIsExporting(false);
+    }
   };
 
   return (
@@ -708,10 +739,23 @@ export function TransactionsPage() {
             </select>
             <Button
               variant="outline"
-              className="col-span-2 h-10 rounded-full bg-background px-4 text-sm sm:col-span-1"
+              className="h-10 rounded-full bg-background px-4 text-sm"
               onClick={handleResetFilters}
             >
               <Filter className="size-4" /> Reset
+            </Button>
+            <Button
+              variant="default"
+              className="h-10 rounded-full px-4 text-sm"
+              onClick={() => void handleDownloadExcel()}
+              disabled={isLoading || isExporting || filteredTransactions.length === 0}
+            >
+              {isExporting ? (
+                <Loader2 className="size-4 animate-spin" />
+              ) : (
+                <Download className="size-4" />
+              )}
+              {isExporting ? "Menyiapkan..." : "Download Excel"}
             </Button>
           </div>
         </div>
